@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation - Rishabh's Hotel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --accent-color: #e74c3c;
+      --light-color: #ecf0f1;
+      --dark-color: #2c3e50;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .navbar {
+      background: rgba(44, 62, 80, 0.9);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .order-container {
+      padding: 30px 0;
+    }
+
+    .order-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      margin-bottom: 30px;
+    }
+
+    .order-header {
+      margin-bottom: 30px;
+      text-align: center;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 15px;
+      border: 1px solid #e9ecef;
+    }
+
+    .order-header h2 {
+      color: #2c3e50;
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .order-header .order-id {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .order-header .order-date {
+      color: #7f8c8d;
+      font-size: 1rem;
+    }
+
+    .order-items-section {
+      background-color: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 30px;
+      border: 1px solid #e9ecef;
+    }
+
+    .order-items-section h3 {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .order-item {
+      background-color: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      border: 1px solid #e9ecef;
+    }
+
+    .order-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .order-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .order-item .item-details {
+      padding: 15px;
+    }
+
+    .order-item .item-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .order-item .item-price {
+      font-size: 1.1rem;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .order-item .item-quantity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+      color: #7f8c8d;
+    }
+
+    .order-item .item-total {
+      font-size: 1.1rem;
+      color: #2c3e50;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .order-item .item-discount {
+      color: #28a745;
+      font-weight: 500;
+      margin-top: 5px;
+    }
+
+    .order-item .status-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .order-item .status-pending {
+      background-color: #ffc107;
+      color: #000;
+    }
+
+    .order-item .status-confirmed {
+      background-color: #17a2b8;
+      color: #fff;
+    }
+
+    .order-item .status-delivered {
+      background-color: #28a745;
+      color: #fff;
+    }
+
+    .order-item .status-cancelled {
+      background-color: #95a5a6;
+      color: #fff;
+    }
+
+    .order-summary-section {
+      background-color: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 30px;
+      border: 1px solid #e9ecef;
+    }
+
+    .order-summary-section h3 {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .order-summary {
+      background-color: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border: 1px solid #e9ecef;
+    }
+
+    .order-summary h4 {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+
+    .order-summary .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color: #2c3e50;
+      font-size: 1.1rem;
+    }
+
+    .order-summary .total {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #2c3e50;
+      border-top: 2px solid #2c3e50;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .order-summary .discount {
+      color: #28a745;
+      font-weight: 600;
+    }
+
+    .order-summary .tax {
+      color: #2c3e50;
+      font-weight: 500;
+    }
+
+    .order-summary .delivery {
+      color: #2c3e50;
+      font-weight: 500;
+    }
+
+    .payment-section {
+      background-color: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 30px;
+      border: 1px solid #e9ecef;
+    }
+
+    .payment-section h3 {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .payment-option {
+      background-color: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border: 1px solid #e9ecef;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .payment-option:hover {
+      transform: translateY(-5px);
+      border-color: #2c3e50;
+    }
+
+    .payment-option.selected {
+      border-color: #2c3e50;
+      background-color: #f8f9fa;
+    }
+
+    .payment-icon {
+      font-size: 2rem;
+      margin-right: 15px;
+      color: var(--primary-color);
+    }
+
+    .btn-pay {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-pay:hover {
+      background-color: #34495e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .success-message {
+      text-align: center;
+      padding: 40px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      display: none;
+    }
+
+    .success-icon {
+      font-size: 5em;
+      color: #2ecc71;
+      margin-bottom: 20px;
+    }
+
+    .feedback-form {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-top: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      display: none;
+    }
+
+    .star-rating {
+      font-size: 2em;
+      color: #f1c40f;
+      cursor: pointer;
+    }
+
+    .star-rating .far {
+      color: #bdc3c7;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .toast {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.3s ease-out;
+      min-width: 300px;
+    }
+
+    .toast.success {
+      border-left: 4px solid #2ecc71;
+    }
+
+    .toast.error {
+      border-left: 4px solid #e74c3c;
+    }
+
+    .toast-icon {
+      font-size: 1.2em;
+    }
+
+    .toast.success .toast-icon {
+      color: #2ecc71;
+    }
+
+    .toast.error .toast-icon {
+      color: #e74c3c;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    /* Add styles for success message */
+    .alert {
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .alert-success {
+      background-color: rgba(46, 204, 113, 0.1);
+      border: 1px solid #2ecc71;
+      color: #27ae60;
+    }
+    
+    .alert-info {
+      background-color: rgba(52, 152, 219, 0.1);
+      border: 1px solid #3498db;
+      color: #2980b9;
+    }
+    
+    .alert i {
+      display: block;
+      margin-bottom: 10px;
+    }
+    
+    .alert h3 {
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    
+    .alert p {
+      margin-bottom: 0;
+      font-size: 1.1em;
+    }
+
+    .delivery-address-section {
+      background-color: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 30px;
+      border: 1px solid #e9ecef;
+    }
+
+    .delivery-address-section h3 {
+      color: #2c3e50;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .delivery-address-section .form-group {
+      margin-bottom: 15px;
+    }
+
+    .delivery-address-section label {
+      color: #2c3e50;
+      font-weight: 500;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .delivery-address-section input,
+    .delivery-address-section textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #e9ecef;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .delivery-address-section input:focus,
+    .delivery-address-section textarea:focus {
+      border-color: #2c3e50;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.1);
+    }
+
+    .delivery-address-section textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    .delivery-address-section .error {
+      color: #e74c3c;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .delivery-address-section .error.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <i class="fas fa-hotel me-2"></i>Rishabh's Hotel
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/menu"><i class="fas fa-utensils me-1"></i>Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/cart"><i class="fas fa-shopping-cart me-1"></i>Cart</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/feedback"><i class="fas fa-comment me-1"></i>Feedback</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/logout"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+    <div class="container">
+    <div class="order-container">
+      <div class="order-card">
+        <div class="order-header">
+          <h2>Order Confirmation</h2>
+          <div class="order-id">Order ID: <span id="orderId"></span></div>
+          <div class="order-date">Date: <span id="orderDate"></span></div>
+        </div>
+
+        <div class="delivery-address-section">
+          <h3>Delivery Address</h3>
+          <div id="deliveryAddress" class="address-details">
+            <!-- Address will be displayed here -->
+          </div>
+        </div>
+
+        <div class="order-items-section">
+          <h3>Order Items</h3>
+          <div id="order-items">
+            <!-- Order items will be dynamically added here -->
+          </div>
+        </div>
+
+        <div class="order-summary-section">
+          <h3>Order Summary</h3>
+          <div class="order-summary">
+            <div class="summary-item">
+              <span>Subtotal</span>
+              <span id="subtotal">₹0</span>
+            </div>
+            <div class="summary-item discount">
+              <span>Discount (5%)</span>
+              <span id="discount">-₹0</span>
+            </div>
+            <div class="summary-item tax">
+              <span>Tax (5%)</span>
+              <span id="tax">₹0</span>
+            </div>
+            <div class="summary-item delivery">
+              <span>Delivery Fee</span>
+              <span id="delivery">₹0</span>
+            </div>
+            <div class="summary-item total">
+              <span>Total</span>
+              <span id="total">₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-section">
+          <h3>Select Payment Method</h3>
+          <div class="payment-option" onclick="selectPayment('card')">
+            <i class="fas fa-credit-card payment-icon"></i>
+            <div>
+              <h5>Credit/Debit Card</h5>
+              <p>Pay using your card</p>
+            </div>
+          </div>
+          <div class="payment-option" onclick="selectPayment('upi')">
+            <i class="fas fa-mobile-alt payment-icon"></i>
+            <div>
+              <h5>UPI Payment</h5>
+              <p>Pay using UPI apps</p>
+            </div>
+          </div>
+          <div class="payment-option" onclick="selectPayment('cash')">
+            <i class="fas fa-money-bill-wave payment-icon"></i>
+            <div>
+              <h5>Cash on Delivery</h5>
+              <p>Pay when you receive your order</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-pay" onclick="processPayment()" id="payButton" disabled>
+          <i class="fas fa-lock me-2"></i>Complete Payment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div id="successMessage" class="success-message">
+    <div class="success-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <h2>Payment Successful!</h2>
+    <p class="mb-4">Thank you for your order. Your payment has been processed successfully.</p>
+    <button class="btn btn-primary btn-action" onclick="showFeedbackForm()">
+      <i class="fas fa-star me-2"></i>Give Feedback
+    </button>
+  </div>
+
+  <!-- Feedback Form -->
+  <div id="feedbackForm" class="feedback-form">
+    <h3 class="mb-4">We Value Your Feedback</h3>
+    <div class="mb-4">
+      <label class="form-label">Rate Your Experience</label>
+      <div class="star-rating">
+        <i class="fas fa-star" data-rating="1"></i>
+        <i class="fas fa-star" data-rating="2"></i>
+        <i class="fas fa-star" data-rating="3"></i>
+        <i class="fas fa-star" data-rating="4"></i>
+        <i class="fas fa-star" data-rating="5"></i>
+      </div>
+    </div>
+    <div class="mb-4">
+      <label for="feedbackMessage" class="form-label">Your Comments</label>
+      <textarea class="form-control" id="feedbackMessage" rows="4" placeholder="Tell us about your experience..."></textarea>
+    </div>
+    <button class="btn btn-primary btn-action" onclick="submitFeedback()">
+      <i class="fas fa-paper-plane me-2"></i>Submit Feedback
+    </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let selectedPaymentMethod = null;
+
+    // Handle logout
+    function handleLogout() {
+      // Clear all session data
+      localStorage.removeItem('cart');
+      sessionStorage.removeItem('orderDetails');
+      sessionStorage.removeItem('fromLogin');
+      sessionStorage.removeItem('orderType');
+      sessionStorage.removeItem('deliveryDistance');
+      
+      // Redirect to login page
+      window.location.href = '/login';
+    }
+
+    // Load order details from sessionStorage
+    function loadOrderDetails() {
+      const orderDetails = JSON.parse(sessionStorage.getItem('orderDetails'));
+      if (!orderDetails) {
+        window.location.href = '/cart';
+        return;
+      }
+
+      // Set order ID and date
+      document.getElementById('orderId').textContent = orderDetails.orderId;
+      document.getElementById('orderDate').textContent = new Date(orderDetails.orderDate).toLocaleDateString();
+
+      // Display delivery address
+      if (orderDetails.deliveryAddress) {
+        const addressHtml = `
+          <div class="address-info">
+            <p><strong>${orderDetails.deliveryAddress.fullName}</strong></p>
+            <p>${orderDetails.deliveryAddress.phone}</p>
+            <p>${orderDetails.deliveryAddress.address}</p>
+            ${orderDetails.deliveryAddress.landmark ? `<p>Landmark: ${orderDetails.deliveryAddress.landmark}</p>` : ''}
+          </div>
+        `;
+        document.getElementById('deliveryAddress').innerHTML = addressHtml;
+      }
+
+      const orderItemsContainer = document.getElementById('order-items');
+      orderItemsContainer.innerHTML = '';
+
+      // Display order items (simplified without images)
+      orderDetails.items.forEach(item => {
+        const itemPrice = parseFloat(item.price);
+        const itemQuantity = parseInt(item.quantity);
+        const itemSubtotal = itemPrice * itemQuantity;
+        const itemDiscount = item.discount ? itemSubtotal * (item.discount / 100) : 0;
+        const itemAfterDiscount = itemSubtotal - itemDiscount;
+        const itemGST = itemAfterDiscount * 0.05;
+        const itemTotal = itemAfterDiscount + itemGST;
+
+        const orderItem = document.createElement('div');
+        orderItem.className = 'order-item';
+        orderItem.innerHTML = `
+          <div class="item-details">
+            <h5 class="item-name">${item.name}</h5>
+            <div class="item-info">
+              <span class="item-quantity">Quantity: ${itemQuantity}</span>
+              <span class="item-price">₹${itemPrice.toFixed(2)}</span>
+            </div>
+            ${item.discount ? `
+              <div class="item-discount">
+                Discount: ${item.discount}% (₹${itemDiscount.toFixed(2)})
+              </div>
+            ` : ''}
+            <div class="item-total">
+              Item Total: ₹${itemTotal.toFixed(2)}
+            </div>
+          </div>
+        `;
+        orderItemsContainer.appendChild(orderItem);
+      });
+
+      // Update summary with all pricing details
+      document.getElementById('subtotal').textContent = `₹${orderDetails.subtotal.toFixed(2)}`;
+      document.getElementById('discount').textContent = `-₹${orderDetails.discount.toFixed(2)}`;
+      document.getElementById('tax').textContent = `₹${orderDetails.tax.toFixed(2)}`;
+      document.getElementById('delivery').textContent = `₹${orderDetails.deliveryFee.toFixed(2)}`;
+      document.getElementById('total').textContent = `₹${orderDetails.total.toFixed(2)}`;
+
+      // Show savings info if applicable
+      if (orderDetails.discount > 0) {
+        const savingsInfo = document.createElement('div');
+        savingsInfo.className = 'savings-info';
+        savingsInfo.innerHTML = `
+          <i class="fas fa-tag me-2"></i>
+          You save ₹${orderDetails.discount.toFixed(2)} on this order!
+        `;
+        document.querySelector('.order-summary').appendChild(savingsInfo);
+      }
+    }
+
+    // Select payment method
+    function selectPayment(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('.payment-option').forEach(option => {
+        option.classList.remove('selected');
+      });
+      event.currentTarget.classList.add('selected');
+      
+      // Enable payment button
+      document.getElementById('payButton').disabled = false;
+    }
+
+    // Process payment
+    function processPayment() {
+      const selectedMethod = document.querySelector('.payment-option.selected');
+      if (!selectedMethod) {
+        showToast('Please select a payment method', 'error');
+        return;
+      }
+
+      // Show loading state
+      const payButton = document.querySelector('.btn-pay');
+      const originalText = payButton.textContent;
+      payButton.textContent = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+      payButton.disabled = true;
+
+      // Simulate payment processing
+      setTimeout(() => {
+        // Clear cart and order details
+        localStorage.removeItem('cart');
+        sessionStorage.removeItem('orderDetails');
+        
+        // Show success message
+        const successMessage = document.createElement('div');
+        successMessage.className = 'alert alert-success text-center mt-4';
+        successMessage.innerHTML = `
+          <i class="fas fa-check-circle fa-3x mb-3"></i>
+          <h3>Payment Successful!</h3>
+          <p>Thank you for your order. Your payment has been processed successfully.</p>
+        `;
+        
+        // Insert success message before the payment methods
+        const paymentMethods = document.querySelector('.payment-section');
+        paymentMethods.parentNode.insertBefore(successMessage, paymentMethods);
+        
+        // Hide payment methods
+        paymentMethods.style.display = 'none';
+        
+        // Show redirect message
+        setTimeout(() => {
+          const redirectMessage = document.createElement('div');
+          redirectMessage.className = 'alert alert-info text-center mt-3';
+          redirectMessage.innerHTML = `
+            <p>Redirecting to feedback page...</p>
+          `;
+          successMessage.parentNode.insertBefore(redirectMessage, successMessage.nextSibling);
+          
+          // Redirect to feedback page after 2 seconds
+          setTimeout(() => {
+            window.location.href = '/feedback';
+          }, 2000);
+        }, 1000);
+      }, 2000);
+    }
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `
+        <div class="toast-body">
+          ${message}
+        </div>
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Show feedback form
+    function showFeedbackForm() {
+      document.getElementById('successMessage').style.display = 'none';
+      document.getElementById('feedbackForm').style.display = 'block';
+    }
+
+    // Submit feedback
+    function submitFeedback() {
+      const rating = document.querySelectorAll('.star-rating .fas').length;
+      const feedback = document.getElementById('feedbackMessage').value;
+
+      if (rating === 0) {
+        showToast('Please select a rating');
+        return;
+      }
+      
+      // Show success message
+      showToast('Thank you for your feedback!');
+
+      // Redirect to home page after 2 seconds
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 2000);
+    }
+
+    // Add event listeners when document is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      const logoutLink = document.querySelector('a[href="/logout"]');
+      if (logoutLink) {
+        logoutLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          handleLogout();
+        });
+      }
+      loadOrderDetails();
+    });
+
+    // Add toast styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        z-index: 1000;
+        animation: slideIn 0.3s ease-out;
+      }
+      
+      @keyframes slideIn {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

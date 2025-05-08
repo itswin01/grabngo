@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - Rishabh's Hotel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #e67e22;
+        --accent-color: #e74c3c;
+        --light-color: #ecf0f1;
+        --dark-color: #2c3e50;
+        --text-color: #2c3e50;
+        --card-bg: rgba(255, 255, 255, 0.95);
+        --frame-color: #34495e;
+        --hover-color: #d35400;
+    }
+
+    body {
+        background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+        min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-color);
+    }
+
+    .navbar {
+        background: var(--frame-color) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .category-nav {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border: 2px solid var(--frame-color);
+    }
+
+    .nav-pills .nav-link {
+        color: var(--text-color);
+        font-weight: 600;
+        padding: 12px 20px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        background-color: var(--card-bg);
+        border: 2px solid var(--frame-color);
+    }
+
+    .nav-pills .nav-link:hover {
+        background-color: var(--frame-color);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .nav-pills .nav-link.active {
+        background-color: var(--frame-color);
+        color: white;
+        font-weight: 700;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .food-card {
+        background: var(--card-bg);
+      border-radius: 15px;
+      overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        border: 2px solid var(--frame-color);
+    }
+
+    .food-card:hover {
+      transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .food-card .card-body {
+      padding: 20px;
+    }
+
+    .food-card .card-title {
+        color: var(--text-color);
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    .food-card .card-text {
+        color: var(--text-color);
+        font-size: 0.9rem;
+    }
+
+    .price {
+        color: var(--frame-color);
+        font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .add-btn {
+        background-color: var(--frame-color);
+        border-color: var(--frame-color);
+        color: white;
+        font-weight: 500;
+        padding: 8px 15px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .add-btn:hover {
+        background-color: var(--hover-color);
+        border-color: var(--hover-color);
+        transform: translateY(-2px);
+    }
+
+    .quantity-control button {
+        background-color: var(--frame-color);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px;
+        transition: all 0.3s ease;
+    }
+
+    .quantity-control button:hover {
+        background-color: var(--hover-color);
+    }
+
+    .quantity-control input {
+        border: 2px solid var(--frame-color);
+        border-radius: 5px;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .section-title {
+        color: white;
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        text-align: center;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+        bottom: 0;
+      left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background-color: var(--secondary-color);
+    }
+
+    .badge-veg, .badge-nonveg {
+        border: 2px solid var(--frame-color);
+    }
+
+    .discount-tag {
+        background-color: var(--frame-color);
+        color: white;
+        font-weight: 600;
+    }
+
+    .spicy-indicator {
+        color: var(--frame-color);
+    }
+
+    .footer {
+        background: var(--frame-color);
+        color: white;
+        padding: 40px 0;
+        margin-top: 50px;
+    }
+
+    .footer h5 {
+        color: var(--secondary-color);
+        font-weight: 600;
+    }
+
+    .footer p {
+        color: var(--light-color);
+    }
+
+    .social-links a {
+        color: var(--light-color);
+        transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+        color: var(--secondary-color);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    .today-special {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      width: 250px;
+        background-color: var(--card-bg);
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      padding: 15px;
+      z-index: 1000;
+        animation: floatUpDown 3s ease-in-out infinite;
+        border: 2px solid var(--frame-color);
+    }
+
+    @keyframes floatUpDown {
+        0% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    .today-special h5 {
+        color: var(--accent-color);
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .special-img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .today-special:hover .special-img {
+        transform: scale(1.05);
+    }
+
+    .today-special h6 {
+        color: var(--text-color);
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .today-special p {
+        color: var(--text-color);
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+
+    .today-special .price {
+        color: var(--frame-color);
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+
+    .today-special .badge {
+        background-color: var(--accent-color);
+        color: white;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+
+    .today-special .add-btn {
+        width: 100%;
+        margin-top: 10px;
+        background-color: var(--frame-color);
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .today-special .add-btn:hover {
+        background-color: var(--hover-color);
+        transform: translateY(-2px);
+    }
+
+    .order-type-btn {
+      border-radius: 30px;
+      padding: 8px 20px;
+    }
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    .toast {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      animation: slideIn 0.3s ease-out;
+      min-width: 300px;
+    }
+    .toast.success {
+      border-left: 4px solid #2ecc71;
+    }
+    .toast.error {
+      border-left: 4px solid #e74c3c;
+    }
+    .toast-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .toast-body {
+      font-size: 0.9rem;
+    }
+    .toast-body p {
+      margin-bottom: 5px;
+    }
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+    .category-title {
+      color: white;
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid var(--secondary-color);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .category-subtitle {
+        color: white;
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="/">Rishabh's Hotel</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/menu">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/cart">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="badge bg-danger" id="cartCount">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/feedback">Feedback</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/logout">Logout</a>
+          </li>
+            </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Main Content -->
+  <div class="container-fluid mt-4">
+    <div class="row">
+      <!-- Sidebar Categories -->
+      <div class="col-md-3 mb-4">
+        <div class="category-nav">
+          <h5 class="mb-3">Categories</h5>
+          <div class="nav flex-column nav-pills" id="categoryTab" role="tablist">
+            <button class="nav-link active" id="breakfast-tab" data-bs-toggle="pill" data-bs-target="#breakfast" type="button">
+              <i class="fas fa-coffee me-2"></i> Breakfast
+            </button>
+            <button class="nav-link" id="lunch-tab" data-bs-toggle="pill" data-bs-target="#lunch" type="button">
+              <i class="fas fa-hamburger me-2"></i> Lunch
+            </button>
+            <button class="nav-link" id="dinner-tab" data-bs-toggle="pill" data-bs-target="#dinner" type="button">
+              <i class="fas fa-utensils me-2"></i> Dinner
+            </button>
+            <button class="nav-link" id="vegetarian-tab" data-bs-toggle="pill" data-bs-target="#vegetarian" type="button">
+              <i class="fas fa-seedling me-2"></i> Vegetarian
+            </button>
+            <button class="nav-link" id="nonveg-tab" data-bs-toggle="pill" data-bs-target="#nonveg" type="button">
+              <i class="fas fa-drumstick-bite me-2"></i> Non-Vegetarian
+            </button>
+            <button class="nav-link" id="beverages-tab" data-bs-toggle="pill" data-bs-target="#beverages" type="button">
+              <i class="fas fa-glass-cheers me-2"></i> Beverages
+            </button>
+            <button class="nav-link" id="desserts-tab" data-bs-toggle="pill" data-bs-target="#desserts" type="button">
+              <i class="fas fa-ice-cream me-2"></i> Desserts
+            </button>
+          </div>
+          
+          <hr>
+          
+          <!-- Order Type Selection -->
+          <h5 class="mb-3">Order Type</h5>
+          <div class="d-grid gap-2">
+            <button id="dineInBtn" class="btn btn-outline-success order-type-btn active" onclick="setOrderType('dine-in')">
+              <i class="fas fa-chair me-2"></i> Dine In
+            </button>
+            <button id="takeawayBtn" class="btn btn-outline-primary order-type-btn" onclick="setOrderType('takeaway')">
+              <i class="fas fa-shopping-bag me-2"></i> Takeaway
+            </button>
+          </div>
+          
+          <div class="mt-3 p-3 bg-light rounded">
+            <p class="mb-1"><i class="fas fa-info-circle text-primary me-2"></i> <strong>Free delivery</strong> on orders above ₹500</p>
+            <p class="mb-0"><i class="fas fa-percentage text-danger me-2"></i> <strong>20% OFF</strong> on orders above ₹800</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Menu Items -->
+      <div class="col-md-9">
+        <h2 class="section-title">Our Menu</h2>
+        
+        <!-- Tab content -->
+        <div class="tab-content" id="categoryTabContent">
+          <!-- Breakfast Items -->
+          <div class="tab-pane fade show active" id="breakfast" role="tabpanel">
+            <h3 class="category-title">Breakfast</h3>
+            <p class="category-subtitle">Start your day with our delicious breakfast items (6:00 AM - 11:00 AM)</p>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <!-- Breakfast Item 1 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Idli">
+                  <div class="card-body">
+                    <h5 class="card-title">Idli <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Mild"></i></span></h5>
+                    <p class="card-text">Soft and fluffy steamed rice cakes served with sambar and coconut chutney.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹30</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('idli')">-</button>
+                        <input type="text" id="qty-idli" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('idli')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('idli', 'Idli', 30, 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', true, 1)">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Breakfast Item 2 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Dosa">
+                  <div class="card-body">
+                    <h5 class="card-title">Masala Dosa <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Medium"></i><i class="fas fa-pepper-hot" title="Medium"></i></span></h5>
+                    <p class="card-text">Crispy rice and lentil crepe filled with spiced potato masala, served with sambar and chutney.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹40</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('dosa')">-</button>
+                        <input type="text" id="qty-dosa" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('dosa')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('dosa', 'Masala Dosa', 40, 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', true, 2)">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Breakfast Item 3 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <div class="discount-tag">10% OFF</div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Poha">
+                  <div class="card-body">
+                    <h5 class="card-title">Poha <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Mild"></i></span></h5>
+                    <p class="card-text">Flattened rice cooked with onions, peanuts, herbs and spices, garnished with coriander and lemon.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹25</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('poha')">-</button>
+                        <input type="text" id="qty-poha" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('poha')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('poha', 'Poha', 25, 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', true, 10)">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Lunch Items -->
+          <div class="tab-pane fade" id="lunch" role="tabpanel">
+            <h3 class="category-title">Lunch</h3>
+            <p class="category-subtitle">Enjoy our special lunch menu (12:00 PM - 3:00 PM)</p>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <!-- Lunch Item 1 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Veg Thali">
+                  <div class="card-body">
+                    <h5 class="card-title">Veg Thali <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Medium"></i><i class="fas fa-pepper-hot" title="Medium"></i></span></h5>
+                    <p class="card-text">Complete meal with 2 vegetables, dal, rice, roti, salad, papad and dessert.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹120</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('vegthali')">-</button>
+                        <input type="text" id="qty-vegthali" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('vegthali')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('vegthali', 'Veg Thali', 120, 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', true, 2)">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Lunch Item 2 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-nonveg"></div>
+                  <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Chicken Biryani">
+                  <div class="card-body">
+                    <h5 class="card-title">Chicken Biryani <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Hot"></i><i class="fas fa-pepper-hot" title="Hot"></i><i class="fas fa-pepper-hot" title="Hot"></i></span></h5>
+                    <p class="card-text">Fragrant basmati rice cooked with tender chicken pieces, aromatic spices and herbs.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹150</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('chickenbiryani')">-</button>
+                        <input type="text" id="qty-chickenbiryani" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('chickenbiryani')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('chickenbiryani', 'Chicken Biryani', 150, 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80', false, 3)">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Lunch Item 3 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <div class="discount-tag">15% OFF</div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Paneer Butter Masala">
+                  <div class="card-body">
+                    <h5 class="card-title">Paneer Butter Masala <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Medium"></i><i class="fas fa-pepper-hot" title="Medium"></i></span></h5>
+                    <p class="card-text">Cottage cheese cubes in a rich, creamy tomato sauce with butter and aromatic spices.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹130</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('pbm')">-</button>
+                        <input type="text" id="qty-pbm" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('pbm')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Paneer Butter Masala', 130, 'pbm')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Dinner Items -->
+          <div class="tab-pane fade" id="dinner" role="tabpanel">
+            <h3 class="category-title">Dinner</h3>
+            <p class="category-subtitle">Experience our dinner specialties (7:00 PM - 11:00 PM)</p>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <!-- Dinner Item 1 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-nonveg"></div>
+                  <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Butter Chicken">
+                  <div class="card-body">
+                    <h5 class="card-title">Butter Chicken <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Medium"></i><i class="fas fa-pepper-hot" title="Medium"></i></span></h5>
+                    <p class="card-text">Tender chicken pieces cooked in a rich buttery tomato sauce with cream and spices.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹180</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('butterchicken')">-</button>
+                        <input type="text" id="qty-butterchicken" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('butterchicken')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Butter Chicken', 180, 'butterchicken')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Dinner Item 2 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Dal Makhani">
+                  <div class="card-body">
+                    <h5 class="card-title">Dal Makhani <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Mild"></i></span></h5>
+                    <p class="card-text">Creamy black lentils slow-cooked with butter, cream and mild spices.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹100</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('dalmakhani')">-</button>
+                        <input type="text" id="qty-dalmakhani" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('dalmakhani')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Dal Makhani', 100, 'dalmakhani')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Dinner Item 3 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Naan">
+                  <div class="card-body">
+                    <h5 class="card-title">Butter Naan <span class="spicy-indicator"></span></h5>
+                    <p class="card-text">Soft leavened flatbread baked in tandoor and brushed with butter.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹30</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('naan')">-</button>
+                        <input type="text" id="qty-naan" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('naan')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Butter Naan', 30, 'naan')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Vegetarian Items -->
+          <div class="tab-pane fade" id="vegetarian" role="tabpanel">
+            <h3 class="category-title">Vegetarian Specialties</h3>
+            <p class="category-subtitle">Explore our vegetarian delicacies</p>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <!-- Veg Item 1 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Paneer Tikka">
+                  <div class="card-body">
+                    <h5 class="card-title">Paneer Tikka <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Medium"></i><i class="fas fa-pepper-hot" title="Medium"></i></span></h5>
+                    <p class="card-text">Cubes of cottage cheese marinated in spices and grilled to perfection.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹140</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('paneertikka')">-</button>
+                        <input type="text" id="qty-paneertikka" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('paneertikka')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Paneer Tikka', 140, 'paneertikka')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Veg Item 2 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Veg Kofta">
+                  <div class="card-body">
+                    <h5 class="card-title">Malai Kofta <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Medium"></i></span></h5>
+                    <p class="card-text">Soft vegetable and cheese dumplings in a creamy sauce with mild spices.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹160</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('malaikofta')">-</button>
+                        <input type="text" id="qty-malaikofta" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('malaikofta')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Malai Kofta', 160, 'malaikofta')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Veg Item 3 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <div class="discount-tag">10% OFF</div>
+                  <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Chana Masala">
+                  <div class="card-body">
+                    <h5 class="card-title">Chana Masala <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Medium"></i><i class="fas fa-pepper-hot" title="Medium"></i></span></h5>
+                    <p class="card-text">Chickpeas cooked in a tangy tomato sauce with aromatic spices.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹110</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('chanamasala')">-</button>
+                        <input type="text" id="qty-chanamasala" value="1" readonly>
+                       <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('chanamasala')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Chana Masala', 110, 'chanamasala')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Non-Vegetarian Items -->
+          <div class="tab-pane fade" id="nonveg" role="tabpanel">
+            <h3 class="category-title">Non-Vegetarian Specialties</h3>
+            <p class="category-subtitle">Savor our non-vegetarian specialties</p>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <!-- Non-Veg Item 1 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-nonveg"></div>
+                  <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Chicken Tikka">
+                  <div class="card-body">
+                    <h5 class="card-title">Chicken Tikka <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Medium"></i><i class="fas fa-pepper-hot" title="Medium"></i></span></h5>
+                    <p class="card-text">Tender chicken pieces marinated in yogurt and spices, grilled in a tandoor.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹180</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('chickentikka')">-</button>
+                        <input type="text" id="qty-chickentikka" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('chickentikka')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Chicken Tikka', 180, 'chickentikka')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Non-Veg Item 2 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-nonveg"></div>
+                  <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Fish Curry">
+                  <div class="card-body">
+                    <h5 class="card-title">Fish Curry <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Medium"></i><i class="fas fa-pepper-hot" title="Medium"></i><i class="fas fa-pepper-hot" title="Medium"></i></span></h5>
+                    <p class="card-text">Fresh fish pieces cooked in a flavorful curry with kokum and coconut milk.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹190</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('fishcurry')">-</button>
+                        <input type="text" id="qty-fishcurry" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('fishcurry')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Fish Curry', 190, 'fishcurry')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Non-Veg Item 3 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-nonveg"></div>
+                  <div class="discount-tag">15% OFF</div>
+                  <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Mutton Rogan Josh">
+                  <div class="card-body">
+                    <h5 class="card-title">Mutton Rogan Josh <span class="spicy-indicator"><i class="fas fa-pepper-hot" title="Hot"></i><i class="fas fa-pepper-hot" title="Hot"></i><i class="fas fa-pepper-hot" title="Hot"></i></span></h5>
+                    <p class="card-text">Tender mutton cooked in a rich gravy of yogurt, onions and aromatic spices.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹220</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('muttonrogan')">-</button>
+                        <input type="text" id="qty-muttonrogan" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('muttonrogan')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Mutton Rogan Josh', 220, 'muttonrogan')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Beverages -->
+          <div class="tab-pane fade" id="beverages" role="tabpanel">
+            <h3 class="category-title">Beverages</h3>
+            <p class="category-subtitle">Refresh yourself with our drinks</p>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <!-- Beverage Item 1 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Masala Chai">
+                  <div class="card-body">
+                    <h5 class="card-title">Masala Chai</h5>
+                    <p class="card-text">Traditional Indian spiced tea with milk, cardamom, cinnamon and ginger.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹25</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('masalachai')">-</button>
+                        <input type="text" id="qty-masalachai" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('masalachai')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Masala Chai', 25, 'masalachai')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Beverage Item 2 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Mango Lassi">
+                  <div class="card-body">
+                    <h5 class="card-title">Mango Lassi</h5>
+                    <p class="card-text">Sweet yogurt drink blended with mango pulp and a hint of cardamom.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹60</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('mangolassi')">-</button>
+                        <input type="text" id="qty-mangolassi" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('mangolassi')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Mango Lassi', 60, 'mangolassi')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Beverage Item 3 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Fresh Lime Soda">
+                  <div class="card-body">
+                    <h5 class="card-title">Fresh Lime Soda</h5>
+                    <p class="card-text">Refreshing drink made with fresh lime juice, soda water and sugar or salt.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹40</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('limesoda')">-</button>
+                        <input type="text" id="qty-limesoda" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('limesoda')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Fresh Lime Soda', 40, 'limesoda')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Desserts -->
+          <div class="tab-pane fade" id="desserts" role="tabpanel">
+            <h3 class="category-title">Desserts</h3>
+            <p class="category-subtitle">Sweeten your meal with our desserts</p>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+              <!-- Dessert Item 1 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1576866209830-589e1bfbaa4d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Gulab Jamun">
+                  <div class="card-body">
+                    <h5 class="card-title">Gulab Jamun</h5>
+                    <p class="card-text">Soft milk-solid dumplings soaked in rose and cardamom flavored sugar syrup.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹50</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('gulabjamun')">-</button>
+                        <input type="text" id="qty-gulabjamun" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('gulabjamun')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Gulab Jamun', 50, 'gulabjamun')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dessert Item 2 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <div class="discount-tag">10% OFF</div>
+                  <img src="https://images.unsplash.com/photo-1576866209830-589e1bfbaa4d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Rasmalai">
+                  <div class="card-body">
+                    <h5 class="card-title">Rasmalai</h5>
+                    <p class="card-text">Soft cottage cheese patties soaked in sweetened, thickened milk flavored with cardamom.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹70</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('rasmalai')">-</button>
+                        <input type="text" id="qty-rasmalai" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('rasmalai')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Rasmalai', 70, 'rasmalai')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dessert Item 3 -->
+              <div class="col">
+                <div class="food-card card">
+                  <div class="badge-veg"></div>
+                  <img src="https://images.unsplash.com/photo-1576866209830-589e1bfbaa4d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Kulfi">
+                  <div class="card-body">
+                    <h5 class="card-title">Malai Kulfi</h5>
+                    <p class="card-text">Traditional Indian ice cream made with thickened milk, nuts and cardamom.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="price">₹60</span>
+                      <div class="quantity-control">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('kulfi')">-</button>
+                        <input type="text" id="qty-kulfi" value="1" readonly>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('kulfi')">+</button>
+                      </div>
+                      <button class="btn btn-sm add-btn text-white" onclick="addToCart('Malai Kulfi', 60, 'kulfi')">Add to Cart</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Today's Special Floating Card -->
+  <div class="today-special d-none d-lg-block">
+    <h5>Today's Special</h5>
+    <img src="/static/images/img-30.jpeg" class="special-img" alt="Today's Special">
+    <h6>Chole Bhature</h6>
+    <p class="small">Spicy chickpea curry served with deep-fried bread.</p>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="price">₹90</span>
+        <span class="badge">20% OFF</span>
+    </div>
+    <button class="btn btn-sm add-btn text-white" onclick="addToCart('cholebhature', 'Chole Bhature', 90, '/static/images/img-13.jpg', true, 20)">Add to Cart</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>Rishabh's Hotel</h5>
+          <p>Serving authentic Indian cuisine since 2010. We pride ourselves on quality ingredients and traditional recipes.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Contact Us</h5>
+                <p><i class="fas fa-map-marker-alt me-2"></i> Rishabh's Hotel, SSN College of Engineering, Rajiv Gandhi Salai (OMR), Kalavakkam, Chennai, Tamil Nadu - 603 110</p>
+          <p><i class="fas fa-phone me-2"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope me-2"></i> info@rishabhshotel.com</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Opening Hours</h5>
+          <p>Monday - Sunday: 6:00 AM - 11:00 PM</p>
+          <div class="mt-3">
+            <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="bg-light">
+      <div class="text-center">
+        <p class="mb-0">&copy; 2025 Rishabh's Hotel. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Menu items with categories
+    const menuItems = {
+        breakfast: [
+            {
+                id: 'idli',
+                name: 'Idli',
+                description: 'Soft and fluffy steamed rice cakes served with sambar and coconut chutney',
+                price: 30,
+                image: '/static/images/img-13.jpg',
+                isVeg: true,
+                spiceLevel: 1
+            },
+            {
+                id: 'dosa',
+                name: 'Masala Dosa',
+                description: 'Crispy rice and lentil crepe filled with spiced potato masala',
+                price: 40,
+                image: '/static/images/img-18.jpeg',
+                isVeg: true,
+                spiceLevel: 2
+            },
+            {
+                id: 'poha',
+                name: 'Poha',
+                description: 'Flattened rice cooked with onions, peanuts, herbs and spices',
+                price: 25,
+                image: '/static/images/img-23.jpeg',
+                isVeg: true,
+                spiceLevel: 1,
+                discount: 10
+            }
+        ],
+        lunch: [
+            {
+                id: 'vegthali',
+                name: 'Veg Thali',
+                description: 'Complete meal with 2 vegetables, dal, rice, roti, salad, papad and dessert',
+                price: 120,
+                image: '/static/images/img-24.jpeg',
+                isVeg: true,
+                spiceLevel: 2
+            },
+            {
+                id: 'chickenbiryani',
+                name: 'Chicken Biryani',
+                description: 'Fragrant basmati rice cooked with tender chicken pieces and aromatic spices',
+                price: 150,
+                image: '/static/images/img-8.jpeg',
+                isVeg: false,
+                spiceLevel: 3
+            },
+            {
+                id: 'pbm',
+                name: 'Paneer Butter Masala',
+                description: 'Cottage cheese cubes in a rich, creamy tomato sauce',
+                price: 130,
+                image: '/static/images/img-19.jpeg',
+                isVeg: true,
+                spiceLevel: 2,
+                discount: 15
+            }
+        ],
+        dinner: [
+            {
+                id: 'butterchicken',
+                name: 'Butter Chicken',
+                description: 'Tender chicken pieces cooked in a rich buttery tomato sauce with cream and spices',
+                price: 180,
+                image: '/static/images/img-3.jpeg',
+                isVeg: false,
+                spiceLevel: 2
+            },
+            {
+                id: 'dalmakhani',
+                name: 'Dal Makhani',
+                description: 'Creamy black lentils slow-cooked with butter, cream and mild spices',
+                price: 100,
+                image: '/static/images/img-20.jpeg',
+                isVeg: true,
+                spiceLevel: 1
+            },
+            {
+                id: 'naan',
+                name: 'Butter Naan',
+                description: 'Soft leavened flatbread baked in tandoor and brushed with butter',
+                price: 30,
+                image: '/static/images/img-21.jpeg',
+                isVeg: true,
+                spiceLevel: 0
+            }
+        ],
+        vegetarian: [
+            {
+                id: 'paneertikka',
+                name: 'Paneer Tikka',
+                description: 'Cubes of cottage cheese marinated in spices and grilled to perfection',
+                price: 140,
+                image: '/static/images/img-7.jpeg',
+                isVeg: true,
+                spiceLevel: 2
+            },
+            {
+                id: 'malaikofta',
+                name: 'Malai Kofta',
+                description: 'Soft vegetable and cheese dumplings in a creamy sauce with mild spices',
+                price: 160,
+                image: '/static/images/img-4.jpeg',
+                isVeg: true,
+                spiceLevel: 1
+            },
+            {
+                id: 'chanamasala',
+                name: 'Chana Masala',
+                description: 'Chickpeas cooked in a tangy tomato sauce with aromatic spices',
+                price: 110,
+                image: '/static/images/img-24.jpeg',
+                isVeg: true,
+                spiceLevel: 2,
+                discount: 10
+            }
+        ],
+        nonveg: [
+            {
+                id: 'chickentikka',
+                name: 'Chicken Tikka',
+                description: 'Tender chicken pieces marinated in yogurt and spices, grilled in a tandoor',
+                price: 180,
+                image: '/static/images/img-25.jpeg',
+                isVeg: false,
+                spiceLevel: 2
+            },
+            {
+                id: 'fishcurry',
+                name: 'Fish Curry',
+                description: 'Fresh fish pieces cooked in a flavorful curry with kokum and coconut milk',
+                price: 190,
+                image: '/static/images/img-26.jpeg',
+                isVeg: false,
+                spiceLevel: 3
+            },
+            {
+                id: 'muttonrogan',
+                name: 'Mutton Rogan Josh',
+                description: 'Tender mutton cooked in a rich gravy of yogurt, onions and aromatic spices',
+                price: 220,
+                image: '/static/images/img-1.jpeg',
+                isVeg: false,
+                spiceLevel: 3,
+                discount: 15
+            }
+        ],
+        beverages: [
+            {
+                id: 'masalachai',
+                name: 'Masala Chai',
+                description: 'Traditional Indian spiced tea with milk, cardamom, cinnamon and ginger',
+                price: 25,
+                image: '/static/images/img-29.jpeg',
+                isVeg: true,
+                spiceLevel: 0
+            },
+            {
+                id: 'mangolassi',
+                name: 'Mango Lassi',
+                description: 'Sweet yogurt drink blended with mango pulp and a hint of cardamom',
+                price: 60,
+                image: '/static/images/img-27.jpeg',
+                isVeg: true,
+                spiceLevel: 0
+            },
+            {
+                id: 'limesoda',
+                name: 'Fresh Lime Soda',
+                description: 'Refreshing drink made with fresh lime juice, soda water and sugar or salt',
+                price: 40,
+                image: '/static/images/img-11.jpeg',
+                isVeg: true,
+                spiceLevel: 0
+            }
+        ],
+        desserts: [
+            {
+                id: 'gulabjamun',
+                name: 'Gulab Jamun',
+                description: 'Soft milk-solid dumplings soaked in rose and cardamom flavored sugar syrup',
+                price: 50,
+                image: '/static/images/img-15.jpeg',
+                isVeg: true,
+                spiceLevel: 0
+            },
+            {
+                id: 'rasmalai',
+                name: 'Rasmalai',
+                description: 'Soft cottage cheese patties soaked in sweetened, thickened milk flavored with cardamom',
+                price: 70,
+                image: '/static/images/img-16.jpeg',
+                isVeg: true,
+                spiceLevel: 0,
+                discount: 10
+            },
+            {
+                id: 'kulfi',
+                name: 'Malai Kulfi',
+                description: 'Traditional Indian ice cream made with thickened milk, nuts and cardamom',
+                price: 60,
+                image: '/static/images/img-28.jpeg',
+                isVeg: true,
+                spiceLevel: 0
+            }
+        ]
+    };
+
+    // Current order type
+    let currentOrderType = 'dine-in';
+
+    // Set order type
+    function setOrderType(type) {
+        currentOrderType = type;
+        localStorage.setItem('orderType', type === 'dine-in' ? 'Dine In' : 'Takeaway');
+        
+        // Update button styles
+        document.getElementById('dineInBtn').classList.toggle('active', type === 'dine-in');
+        document.getElementById('takeawayBtn').classList.toggle('active', type === 'takeaway');
+        
+        showToast(`Order type set to ${type === 'dine-in' ? 'Dine In' : 'Takeaway'}`, 'info');
+    }
+
+    // Load menu items for a category
+    function loadCategoryItems(category) {
+        const items = menuItems[category] || [];
+        const container = document.getElementById(category);
+        if (!container) return;
+
+        container.innerHTML = `
+            <h3 class="category-title">${category.charAt(0).toUpperCase() + category.slice(1)}</h3>
+            <p class="category-subtitle">${getCategorySubtitle(category)}</p>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                ${items.map(item => `
+                    <div class="col">
+                        <div class="food-card card">
+                            ${item.isVeg ? '<div class="badge-veg"></div>' : '<div class="badge-nonveg"></div>'}
+                            ${item.discount ? `<div class="discount-tag">${item.discount}% OFF</div>` : ''}
+                            <img src="${item.image}" class="card-img-top" alt="${item.name}">
+                            <div class="card-body">
+                                <h5 class="card-title">${item.name} ${getSpiceLevelIcons(item.spiceLevel)}</h5>
+                                <p class="card-text">${item.description}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="price">₹${item.price.toFixed(2)}</span>
+                                    <div class="quantity-control">
+                                        <button class="btn btn-sm btn-outline-secondary" onclick="decreaseQty('${item.id}')">-</button>
+                                        <input type="text" id="qty-${item.id}" value="1" readonly>
+                                        <button class="btn btn-sm btn-outline-secondary" onclick="increaseQty('${item.id}')">+</button>
+                                    </div>
+                                    <button class="btn btn-sm add-btn text-white" onclick="addToCart('${item.id}', '${item.name}', ${item.price}, '${item.image}', ${item.isVeg}, ${item.discount || 0})">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    // Get category subtitle
+    function getCategorySubtitle(category) {
+        const subtitles = {
+            breakfast: 'Start your day with our delicious breakfast items (6:00 AM - 11:00 AM)',
+            lunch: 'Enjoy our special lunch menu (12:00 PM - 3:00 PM)',
+            dinner: 'Experience our dinner specialties (7:00 PM - 11:00 PM)',
+            vegetarian: 'Explore our vegetarian delicacies',
+            nonveg: 'Savor our non-vegetarian specialties',
+            beverages: 'Refresh yourself with our drinks',
+            desserts: 'Sweeten your meal with our desserts'
+        };
+        return subtitles[category] || '';
+    }
+
+    // Get spice level icons
+    function getSpiceLevelIcons(level) {
+        let icons = '';
+        for (let i = 0; i < level; i++) {
+            icons += '<i class="fas fa-pepper-hot" title="' + (i === 0 ? 'Mild' : i === 1 ? 'Medium' : 'Hot') + '"></i>';
+        }
+        return `<span class="spicy-indicator">${icons}</span>`;
+    }
+
+    // Quantity control functions
+    function increaseQty(itemId) {
+        const input = document.getElementById(`qty-${itemId}`);
+        input.value = parseInt(input.value) + 1;
+    }
+
+    function decreaseQty(itemId) {
+        const input = document.getElementById(`qty-${itemId}`);
+        if (parseInt(input.value) > 1) {
+            input.value = parseInt(input.value) - 1;
+        }
+    }
+
+    // Add to cart
+    function addToCart(itemId, itemName, price, image, isVeg, discount = 0) {
+        const quantity = parseInt(document.getElementById(`qty-${itemId}`).value);
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const existingItem = cart.find(item => item.id === itemId);
+
+        // Calculate final price with discount
+        const finalPrice = discount > 0 ? price * (1 - discount/100) : price;
+        const totalPrice = finalPrice * quantity;
+
+        if (existingItem) {
+            existingItem.quantity += quantity;
+            existingItem.totalPrice = existingItem.price * existingItem.quantity;
+      } else {
+        cart.push({
+                id: itemId,
+                name: itemName,
+                price: finalPrice,
+                quantity: quantity,
+                image: image,
+                isVeg: isVeg,
+                discount: discount,
+                totalPrice: totalPrice
+            });
+        }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      
+        // Show detailed toast message
+        const message = `
+            <div class="toast-header">
+                <i class="fas fa-check-circle text-success me-2"></i>
+                <strong>Added to Cart</strong>
+            </div>
+            <div class="toast-body">
+                <p class="mb-1"><strong>${itemName}</strong></p>
+                <p class="mb-1">Quantity: ${quantity}</p>
+                <p class="mb-1">Price: ₹${finalPrice.toFixed(2)} each</p>
+                ${discount > 0 ? `<p class="mb-1 text-success">Discount: ${discount}% OFF</p>` : ''}
+                <p class="mb-0"><strong>Total: ₹${totalPrice.toFixed(2)}</strong></p>
+            </div>
+        `;
+        showToast(message, 'success');
+        
+        // Reset quantity
+        document.getElementById(`qty-${itemId}`).value = 1;
+    }
+
+    // Update cart count
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        
+        document.getElementById('cartCount').textContent = totalItems;
+        
+        // Update cart summary if element exists
+        const cartSummary = document.getElementById('cartSummary');
+        if (cartSummary) {
+            cartSummary.innerHTML = `
+                <div class="cart-summary">
+                    <p>Items: ${totalItems}</p>
+                    <p>Total: ₹${totalAmount.toFixed(2)}</p>
+                </div>
+            `;
+        }
+    }
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+        const toastContainer = document.querySelector('.toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = message;
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+            toast.style.animation = 'slideOut 0.3s ease-out';
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+        // Load all categories
+        Object.keys(menuItems).forEach(category => {
+            loadCategoryItems(category);
+        });
+        
+        // Set initial order type
+        const savedOrderType = localStorage.getItem('orderType') || 'Dine In';
+        setOrderType(savedOrderType === 'Dine In' ? 'dine-in' : 'takeaway');
+        
+        // Update cart count
+        updateCartCount();
+    });
+  </script>
+</body>
+</html>

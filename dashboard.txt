@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Takeaway - Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container admin">
+        <header>
+            <h1>Admin Dashboard</h1>
+            <nav class="admin-nav">
+                <ul>
+                    <li><a href="{{ url_for('admin') }}" class="active">Dashboard</a></li>
+                    <li><a href="{{ url_for('menu_management') }}">Menu Management</a></li>
+                    <li><a href="{{ url_for('sales_report') }}">Sales Report</a></li>
+                    <li><a href="{{ url_for('admin_feedback') }}">Feedback</a></li>
+                    <li><a href="{{ url_for('index') }}">Back to Site</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main>
+            <div class="dashboard-widgets">
+                <div class="widget">
+                    <h2>Quick Links</h2>
+                    <ul>
+                        <li><a href="{{ url_for('menu_management') }}">Manage Menu Items</a></li>
+                        <li><a href="{{ url_for('sales_report') }}?type=day">Today's Sales</a></li>
+                        <li><a href="{{ url_for('sales_report') }}?type=week">Weekly Sales</a></li>
+                        <li><a href="{{ url_for('sales_report') }}?type=month">Monthly Sales</a></li>
+                        <li><a href="{{ url_for('admin_feedback') }}">View Customer Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2023 Hotel Takeaway. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

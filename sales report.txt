@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Takeaway - Sales Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container admin">
+        <header>
+            <h1>Sales Report</h1>
+            <nav class="admin-nav">
+                <ul>
+                    <li><a href="{{ url_for('admin') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('menu_management') }}">Menu Management</a></li>
+                    <li><a href="{{ url_for('sales_report') }}" class="active">Sales Report</a></li>
+                    <li><a href="{{ url_for('admin_feedback') }}">Feedback</a></li>
+                    <li><a href="{{ url_for('index') }}">Back to Site</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main>
+            <div class="report-filters">
+                <a href="{{ url_for('sales_report', type='day') }}" class="btn {% if report_type == 'day' %}active{% endif %}">Daily</a>
+                <a href="{{ url_for('sales_report', type='week') }}" class="btn {% if report_type == 'week' %}active{% endif %}">Weekly</a>
+                <a href="{{ url_for('sales_report', type='month') }}" class="btn {% if report_type == 'month' %}active{% endif %}">Monthly</a>
+            </div>
+            
+            <div class="sales-summary">
+                <h2>Sales Summary</h2>
+                <p><strong>Total Sales:</strong> ${{ total_sales }}</p>
+                <p><strong>Total Orders:</strong> {{ orders|length }}</p>
+            </div>
+            
+            <div class="popular-items">
+                <h2>Popular Items</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Quantity Sold</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item, count in item_counts.items() %}
+                        <tr>
+                            <td>{{ item }}</td>
+                            <td>{{ count }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="order-list">
+                <h2>Order Details</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>{{ order.id }}</td>
+                            <td>{{ order.customer_name }}</td>
+                            <td>{{ order.order_type }}</td>
+                            <td>{{ order.date }}</td>
+                            <td>${{ order.total }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2023 Hotel Takeaway. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

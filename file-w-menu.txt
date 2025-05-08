@@ -1,0 +1,15 @@
+CATEGORY,1,Appetizers
+ITEM,1,101,Vegetable Spring Rolls,Crispy spring rolls filled with fresh vegetables,5.99,1
+ITEM,1,102,Chicken Wings,Spicy chicken wings served with blue cheese dip,8.99,0
+ITEM,1,103,Garlic Bread,Toasted bread with garlic butter and herbs,4.99,1
+CATEGORY,2,Main Courses
+ITEM,2,201,Butter Chicken,Tender chicken in a rich and creamy tomato sauce,14.99,0
+ITEM,2,202,Vegetable Biryani,Fragrant rice cooked with mixed vegetables and aromatic spices,12.99,1
+ITEM,2,203,Grilled Salmon,Fresh salmon fillet grilled to perfection with lemon and herbs,16.99,0
+CATEGORY,3,Desserts
+ITEM,3,301,Chocolate Brownie,Warm chocolate brownie served with vanilla ice cream,6.99,1
+ITEM,3,302,Fruit Salad,Fresh seasonal fruits served with a honey drizzle,5.99,1
+CATEGORY,4,Beverages
+ITEM,4,401,Fresh Orange Juice,Freshly squeezed orange juice,3.99,1
+ITEM,4,402,Mango Lassi,Creamy yogurt drink blended with mango,4.99,1
+ITEM,4,403,Masala Chai,Traditional Indian spiced tea,2.99,1

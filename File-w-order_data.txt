@@ -1,0 +1,16 @@
+
+--- Order ORD-1745343125 created at 2025-04-22 23:02:05.657673 ---
+Customer: sweta
+Phone: 9791524154
+Address: sbioa
+Payment method: card
+Items:
+  - 2x Vegetable Spring Rolls ($5.99) = $11.98
+  - 1x Chicken Wings ($8.99) = $8.99
+  - 1x Garlic Bread ($4.99) = $4.99
+  - 2x Fruit Salad ($5.99) = $11.98
+Subtotal: $37.94
+Tax: $3.79
+Delivery: $2.99
+Total: $44.72
+------------------------

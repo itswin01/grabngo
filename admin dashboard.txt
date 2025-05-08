@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Rishabh's Hotel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+    .sidebar {
+      background-color: #343a40;
+      color: white;
+      height: 100vh;
+      position: fixed;
+      padding-top: 20px;
+    }
+    .sidebar .nav-link {
+      color: rgba(255,255,255,0.8);
+      padding: 12px 20px;
+      margin: 4px 0;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+    .sidebar .nav-link:hover, .sidebar .nav-link.active {
+      background-color: rgba(255,255,255,0.1);
+      color: white;
+    }
+    .sidebar .nav-link i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    .main-content {
+      margin-left: 250px;
+      padding: 30px;
+    }
+    .card {
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    .stats-card {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      border: none;
+      transition: transform 0.3s;
+    }
+    .stats-card:hover {
+      transform: translateY(-5px);
+    }
+    .stats-icon {
+      font-size: 2rem;
+      background: rgba(255,255,255,0.2);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      padding: 15px 30px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+    .chart-container {
+      position: relative;
+      height: 300px;
+    }
+    .feedback-card {
+      border-left: 5px solid;
+    }
+    .feedback-5 { border-color: #10b981; }
+    .feedback-4 { border-color: #3b82f6; }
+    .feedback-3 { border-color: #f59e0b; }
+    .feedback-2 { border-color: #f97316; }
+    .feedback-1 { border-color: #ef4444; }
+    .rating {
+      color: #ffc107;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-2 sidebar">
+        <div class="text-center mb-4">
+          <h4><i class="fas fa-utensils me-2"></i>Rishabh's Hotel</h4>
+          <p class="mb-0">Admin Dashboard</p>
+        </div>
+        <hr>
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link active" href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#salesSection"><i class="fas fa-chart-line"></i> Sales Analytics</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#ordersSection"><i class="fas fa-shopping-cart"></i> Orders</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/menu"><i class="fas fa-list"></i> Menu Management</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#feedbackSection"><i class="fas fa-star"></i> Customer Feedback</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#usersSection"><i class="fas fa-users"></i> Users</a>
+          </li>
+          <li class="nav-item mt-5">
+            <a class="nav-link text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-10 main-content">
+        <!-- Header -->
+        <div class="admin-header d-flex justify-content-between align-items-center">
+          <h4 class="mb-0">Dashboard Overview</h4>
+          <div>
+            <span class="me-3"><i class="fas fa-user-shield me-1"></i> <span id="adminName">Admin</span></span>
+            <span><i class="fas fa-calendar-day me-1"></i> <span id="currentDate">April 19, 2025</span></span>
+          </div>
+        </div>
+
+        <!-- Stats Cards Row -->
+        <div class="row">
+          <div class="col-md-3">
+            <div class="card stats-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="stats-icon me-3">
+                  <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div>
+                  <h6 class="card-subtitle mb-1">Today's Revenue</h6>
+                  <h3 class="card-title mb-0">₹24,580</h3>
+                </div>
+              </div>
+              <div class="card-footer border-0 bg-transparent text-white">
+                <small><i class="fas fa-arrow-up text-success me-1"></i> 12% from yesterday</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card stats-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+              <div class="card-body d-flex align-items-center">
+                <div class="stats-icon me-3">
+                  <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div>
+                  <h6 class="card-subtitle mb-1">Today's Orders</h6>
+                  <h3 class="card-title mb-0">78</h3>
+                </div>
+              </div>
+              <div class="card-footer border-0 bg-transparent text-white">
+                <small><i class="fas fa-arrow-up text-white me-1"></i> 8% from yesterday</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card stats-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+              <div class="card-body d-flex align-items-center">
+                <div class="stats-icon me-3">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div>
+                  <h6 class="card-subtitle mb-1">Total Customers</h6>
+                  <h3 class="card-title mb-0">1,254</h3>
+                </div>
+              </div>
+              <div class="card-footer border-0 bg-transparent text-white">
+                <small><i class="fas fa-arrow-up text-white me-1"></i> 5% this week</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card stats-card" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+              <div class="card-body d-flex align-items-center">
+                <div class="stats-icon me-3">
+                  <i class="fas fa-star"></i>
+                </div>
+                <div>
+                  <h6 class="card-subtitle mb-1">Avg. Rating</h6>
+                  <h3 class="card-title mb-0">4.7 / 5</h3>
+                </div>
+              </div>
+              <div class="card-footer border-0 bg-transparent text-white">
+                <small><i class="fas fa-arrow-up text-white me-1"></i> 0.2 from last month</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sales Analytics Section -->
+        <section id="salesSection" class="mt-4">
+          <div class="card">
+            <div class="card-header bg-white">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Sales Analytics</h5>
+                <div class="btn-group" role="group">
+                  <button type="button" class="btn btn-outline-primary active" onclick="updateSalesChart('day')">Day</button>
+                  <button type="button" class="btn btn-outline-primary" onclick="updateSalesChart('week')">Week</button>
+                  <button type="button" class="btn btn-outline-primary" onclick="updateSalesChart('month')">Month</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="salesChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Top Selling Items -->
+        <section class="mt-4">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header bg-white">
+                  <h5 class="mb-0">Top Selling Items</h5>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container">
+                    <canvas id="topItemsChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header bg-white">
+                  <h5 class="mb-0">Order Type Distribution</h5>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container">
+                    <canvas id="orderTypeChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Orders -->
+        <section id="ordersSection" class="mt-4">
+          <div class="card">
+            <div class="card-header bg-white">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Orders</h5>
+                <button class="btn btn-sm btn-outline-primary" onclick="viewAllOrders()">View All</button>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead class="bg-light">
+                    <tr>
+                      <th scope="col">Order ID</th>
+                      <th scope="col">Customer</th>
+                      <th scope="col">Items</th>
+                      <th scope="col">Total</th>
+                      <th scope="col">Type</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#ORD-2345</td>
+                      <td>Saratha</td>
+                      <td>4 items</td>
+                      <td>₹560</td>
+                      <td><span class="badge bg-primary">Dine-in</span></td>
+                      <td><span class="badge bg-success">Completed</span></td>
+                      <td><button class="btn btn-sm btn-outline-secondary">Details</button></td>
+                    </tr>
+                    <tr>
+                      <td>#ORD-2344</td>
+                      <td>Priya </td>
+                      <td>2 items</td>
+                      <td>₹350</td>
+                      <td><span class="badge bg-info">Takeaway</span></td>
+                      <td><span class="badge bg-warning text-dark">Preparing</span></td>
+                      <td><button class="btn btn-sm btn-outline-secondary">Details</button></td>
+                    </tr>
+                    <tr>
+                      <td>#ORD-2343</td>
+                      <td>Gowtham</td>
+                      <td>3 items</td>
+                      <td>₹480</td>
+                      <td><span class="badge bg-secondary">Delivery</span></td>
+                      <td><span class="badge bg-warning text-dark">Out for delivery</span></td>
+                      <td><button class="btn btn-sm btn-outline-secondary">Details</button></td>
+                    </tr>
+                    <tr>
+                      <td>#ORD-2342</td>
+                      <td>Sangeetha</td>
+                      <td>5 items</td>
+                      <td>₹820</td>
+                      <td><span class="badge bg-primary">Dine-in</span></td>
+                      <td><span class="badge bg-success">Completed</span></td>
+                      <td><button class="btn btn-sm btn-outline-secondary">Details</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customer Feedback -->
+        <section id="feedbackSection" class="mt-4">
+          <div class="card">
+            <div class="card-header bg-white">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Customer Feedback</h5>
+                <div>
+                  <span class="me-3">Average Rating: <strong class="text-success">4.7/5</strong></span>
+                  <button class="btn btn-sm btn-outline-primary" onclick="viewAllFeedback()">View All</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="chart-container" style="height: 220px;">
+                    <canvas id="ratingDistribution"></canvas>
+                  </div>
+                </div>
+                <div class="col-md-8">
+                  <div class="feedback-list">
+                    <div class="card mb-2 feedback-card feedback-5">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                          <h6 class="mb-0">Rithanya</h6>
+                          <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                          </div>
+                        </div>
+                        <p class="card-text">The food was absolutely delicious! Will definitely come back again. The staff was very courteous and helpful.</p>
+                        <small class="text-muted">April 18, 2025</small>
+                      </div>
+                    </div>
+                    <div class="card mb-2 feedback-card feedback-4">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                          <h6 class="mb-0">Prakash</h6>
+                          <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                          </div>
+                        </div>
+                        <p class="card-text">Great food and ambiance. Service was a bit slow but overall a good experience.</p>
+                        <small class="text-muted">April 17, 2025</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="usersSection" class="mt-4">
+          <div class="card">
+            <div class="card-header bg-white">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Users Management</h5>
+                <button class="btn btn-sm btn-primary" onclick="addNewUser()">Add New User</button>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead class="bg-light">
+                    <tr>
+                      <th scope="col">ID</th>
+                      <th scope="col">Name</th>
+                      <th scope="col">Role</th>
+                      <th scope="col">Email</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#001</td>
+                      <td>Rishabh's Owner</td>
+                      <td>Admin</td>
+                      <td>rishabh@hotel.com</td>
+                      <td><span class="badge bg-success">Active</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary me-1">Edit</button>
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>#002</td>
+                      <td>Abinaya</td>
+                      <td>Manager</td>
+                      <td>abinaya@example.com</td>
+                      <td><span class="badge bg-success">Active</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary me-1">Edit</button>
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>#003</td>
+                      <td>Ramesh Kumar</td>
+                      <td>Staff</td>
+                      <td>ramesh@example.com</td>
+                      <td><span class="badge bg-warning text-dark">On Leave</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary me-1">Edit</button>
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Update current date
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentDate = new Date();
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('currentDate').textContent = currentDate.toLocaleDateString('en-IN', options);
+      document.getElementById('adminName').textContent = 'Rishabh Owner';
+      
+      // Initialize all charts
+      initSalesChart('day');
+      initTopItemsChart();
+      initOrderTypeChart();
+      initRatingDistributionChart();
+      
+      // Add click event listeners to sidebar links
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          if (this.getAttribute('href') !== 'menu-management.html') {
+            navLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+          }
+        });
+      });
+    });
+    
+    // Sales Chart
+    let salesChart;
+    
+    function initSalesChart(period) {
+      const ctx = document.getElementById('salesChart').getContext('2d');
+      
+      // Clear previous chart if exists
+      if (salesChart) {
+        salesChart.destroy();
+      }
+      
+      let labels, data;
+      
+      if (period === 'day') {
+        labels = ['8AM', '10AM', '12PM', '2PM', '4PM', '6PM', '8PM', '10PM'];
+        data = [1200, 1900, 3000, 2500, 2200, 3500, 4000, 2800];
+      } else if (period === 'week') {
+        labels = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        data = [15000, 17500, 12500, 18000, 22000, 35000, 28000];
+      } else if (period === 'month') {
+        labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+        data = [80000, 95000, 88000, 105000];
+      }
+      
+      salesChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Sales (₹)',
+            data: data,
+            backgroundColor: 'rgba(59, 130, 246, 0.2)',
+            borderColor: 'rgba(59, 130, 246, 1)',
+            borderWidth: 2,
+            tension: 0.4,
+            pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: {
+                borderDash: [2, 4]
+              }
+            },
+            x: {
+              grid: {
+                display: false
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+    }
+    
+    function updateSalesChart(period) {
+      // Update active button
+      const buttons = document.querySelectorAll('#salesSection .btn-group .btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Update chart
+      initSalesChart(period);
+    }
+    
+    // Top Items Chart
+    function initTopItemsChart() {
+      const ctx = document.getElementById('topItemsChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Butter Chicken', 'Paneer Tikka', 'Veg Biryani', 'idly', 'Naan'],
+          datasets: [{
+            label: 'Orders',
+            data: [145, 125, 110, 95, 85],
+            backgroundColor: [
+              'rgba(99, 102, 241, 0.8)',
+              'rgba(139, 92, 246, 0.8)',
+              'rgba(16, 185, 129, 0.8)',
+              'rgba(245, 158, 11, 0.8)',
+              'rgba(59, 130, 246, 0.8)'
+            ],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: {
+                borderDash: [2, 4]
+              }
+            },
+            x: {
+              grid: {
+                display: false
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+    }
+    
+    // Order Type Chart
+    function initOrderTypeChart() {
+      const ctx = document.getElementById('orderTypeChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Dine-in', 'Takeaway', 'Delivery'],
+          datasets: [{
+            data: [45, 30, 25],
+            backgroundColor: [
+              'rgba(59, 130, 246, 0.8)',
+              'rgba(16, 185, 129, 0.8)',
+              'rgba(245, 158, 11, 0.8)'
+            ],
+            borderColor: [
+              'rgba(59, 130, 246, 1)',
+              'rgba(16, 185, 129, 1)',
+              'rgba(245, 158, 11, 1)'
+            ],
+            borderWidth: 1,
+            hoverOffset: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+    }
+    
+    // Rating Distribution Chart
+    function initRatingDistributionChart() {
+      const ctx = document.getElementById('ratingDistribution').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['5★', '4★', '3★', '2★', '1★'],
+          datasets: [{
+            label: 'Reviews',
+            data: [145, 85, 25, 10, 5],
+            backgroundColor: [
+              'rgba(16, 185, 129, 0.8)',
+              'rgba(59, 130, 246, 0.8)',
+              'rgba(245, 158, 11, 0.8)',
+              'rgba(249, 115, 22, 0.8)',
+              'rgba(239, 68, 68, 0.8)'
+            ],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: {
+                display: false
+              }
+            },
+            y: {
+              grid: {
+                display: false
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+    }
+    
+    // View All Buttons
+    function viewAllOrders() {
+      alert('Redirecting to all orders page...');
+    }
+    
+    function viewAllFeedback() {
+      alert('Redirecting to all feedback page...');
+    }
+    
+    function addNewUser() {
+      alert('Opening add user form...');
+    }
+    
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = 'login.html';
+      }
+    }
+  </script>
+</body>
+</html>
+ 
